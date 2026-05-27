@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Web AI Chat</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .container{
+      width:95%;
+      max-width:700px;
+      height:90vh;
+      background:#1e293b;
+      border-radius:20px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      box-shadow:0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .header{
+      background:#2563eb;
+      padding:18px;
+      font-size:22px;
+      font-weight:bold;
+      text-align:center;
+    }
+
+    .chat-box{
+      flex:1;
+      padding:15px;
+      overflow-y:auto;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .msg{
+      padding:12px 15px;
+      border-radius:15px;
+      max-width:80%;
+      line-height:1.4;
+    }
+
+    .user{
+      background:#2563eb;
+      align-self:flex-end;
+    }
+
+    .bot{
+      background:#334155;
+      align-self:flex-start;
+    }
+
+    .input-area{
+      display:flex;
+      padding:15px;
+      gap:10px;
+      background:#0f172a;
+    }
+
+    input{
+      flex:1;
+      padding:15px;
+      border:none;
+      outline:none;
+      border-radius:12px;
+      background:#1e293b;
+      color:white;
+      font-size:16px;
+    }
+
+    button{
+      padding:15px 20px;
+      border:none;
+      border-radius:12px;
+      background:#2563eb;
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    button:hover{
+      background:#1d4ed8;
+    }
+
+    .typing{
+      opacity:0.7;
+      font-style:italic;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    AI CHAT WEBSITE
+  </div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="msg bot">
+      Halo! Saya AI, ada yang bisa saya bantu?
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="prompt" placeholder="Tulis pesan..." />
+    <button onclick="sendMessage()">Kirim</button>
+  </div>
+</div>
+
+<script>
+const chatBox = document.getElementById("chatBox");
+const promptInput = document.getElementById("prompt");
+
+async function sendMessage() {
+  const text = promptInput.value.trim();
+
+  if (!text) return;
+
+  addMessage(text, "user");
+  promptInput.value = "";
+
+  const typing = addMessage("AI sedang menget
